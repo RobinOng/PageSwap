@@ -21,6 +21,7 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
   const [lastName, setLastName] = useState('');
   const [age, setAge] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+  const [error, setError] = useState<string>();
 
   useEffect(() => {
     const getAllImages = async () => {
@@ -47,22 +48,27 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
       return;
     }
 
+    setError(undefined);
     setIsAvatarOptionsOpen(false);
     setIsSaving(true);
 
-    const user = {
-      id: crypto.randomUUID(),
-      firstName: trimedFirstName,
-      lastName: trimedLastName,
-      age: age ? parseInt(age, 10) : undefined,
-      profileImageUrl: selectedAvatarId,
-    };
+    try {
+      const user = {
+        id: crypto.randomUUID(),
+        firstName: trimedFirstName,
+        lastName: trimedLastName,
+        age: age ? parseInt(age, 10) : undefined,
+        profileImageUrl: selectedAvatarId,
+      };
 
-    await userRepository.add(user);
-    onUserCreated();
-    onOpenChange(false);
-
-    setIsSaving(false);
+      await userRepository.add(user);
+      onUserCreated();
+      onOpenChange(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to add user.');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -83,6 +89,8 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
 
           <form onSubmit={handleSubmit}>
             <div className={styles.body}>
+              {error && <p className={styles.errorText}>Error: {error}</p>}
+
               <div>
                 <div>
                   <div className={styles.avatarContainer}>
