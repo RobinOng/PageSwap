@@ -66,7 +66,9 @@ export function UsersPage() {
 
           <div>
             <PrimaryButton onClick={handleAddUser}>
-              + Add User
+              <i className="fa-solid fa-plus"></i>
+              
+              Add User
             </PrimaryButton>
           </div>
         </div>
