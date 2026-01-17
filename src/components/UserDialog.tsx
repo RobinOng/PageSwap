@@ -20,6 +20,7 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [age, setAge] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
     const getAllImages = async () => {
@@ -46,6 +47,9 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
       return;
     }
 
+    setIsAvatarOptionsOpen(false);
+    setIsSaving(true);
+
     const user = {
       id: crypto.randomUUID(),
       firstName: trimedFirstName,
@@ -57,6 +61,8 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
     await userRepository.add(user);
     onUserCreated();
     onOpenChange(false);
+
+    setIsSaving(false);
   };
 
   return (
@@ -82,7 +88,7 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
                   <div className={styles.avatarContainer}>
                     <UserAvatar avatarId={selectedAvatarId} size={125} />
 
-                    <button type="button" className={styles.avatarSelectButton} onClick={() => setIsAvatarOptionsOpen(!isAvatarOptionsOpen)}>
+                    <button type="button" className={styles.avatarSelectButton} onClick={() => setIsAvatarOptionsOpen(!isAvatarOptionsOpen)} disabled={isSaving}>
                       Select
 
                       <i className={`fa-solid ${isAvatarOptionsOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
@@ -135,6 +141,7 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
                   id="firstName"
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
+                  disabled={isSaving}
                 />
               </div>
 
@@ -155,6 +162,7 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
                   id="lastName"
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
+                  disabled={isSaving}
                 />
               </div>
 
@@ -170,6 +178,7 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
                   type="number"
                   value={age}
                   onChange={(e) => setAge(e.target.value)}
+                  disabled={isSaving}
                 />
               </div>
             </div>
