@@ -3,6 +3,8 @@ import styles from './UserDialog.module.css';
 import { UserAvatar } from './UserAvatar';
 import { useEffect, useState } from 'react';
 import { AVATAR_IDS, useImageRepository, useUserRepository } from '../repositories';
+import { TextField } from './shared/TextField';
+import { NumberField } from './shared/NumberField';
 
 interface UserDialogProps {
   open: boolean;
@@ -144,75 +146,33 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
                 )}
               </div>
 
-              <div>
-                <label className={styles.label} htmlFor="firstName">
-                  <span>
-                    First name
-                  </span>
+              <TextField
+                label="First name"
+                name="firstName"
+                value={firstName}
+                onChange={setFirstName}
+                required
+                disabled={isSaving}
+                error={fieldErrors.firstName}
+              />
 
-                  <span className={styles.requiredAsterisk}>
-                    *
-                  </span>
-                </label>
+              <TextField
+                label="Last name"
+                name="lastName"
+                value={lastName}
+                onChange={setLastName}
+                required
+                disabled={isSaving}
+                error={fieldErrors.lastName}
+              />
 
-                <input 
-                  className={`${styles.input} ${fieldErrors.firstName ? styles.inputErrorBorder : ''}`} 
-                  name="firstName" 
-                  id="firstName"
-                  value={firstName}
-                  onChange={(e) => setFirstName(e.target.value)}
-                  disabled={isSaving}
-                />
-
-                {fieldErrors.firstName && (
-                  <p className={styles.inputError}>
-                    {fieldErrors.firstName}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label className={styles.label} htmlFor="lastName">
-                  <span>
-                    Last name
-                  </span>
-
-                  <span className={styles.requiredAsterisk}>
-                    *
-                  </span>
-                </label>
-
-                <input 
-                  className={`${styles.input} ${fieldErrors.lastName ? styles.inputErrorBorder : ''}`} 
-                  name="lastName" 
-                  id="lastName"
-                  value={lastName}
-                  onChange={(e) => setLastName(e.target.value)}
-                  disabled={isSaving}
-                />
-
-                {fieldErrors.lastName && (
-                  <p className={styles.inputError}>
-                    {fieldErrors.lastName}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label className={styles.label} htmlFor="age">
-                  Age
-                </label>
-
-                <input 
-                  className={styles.input} 
-                  name="age" 
-                  id="age"
-                  type="number"
-                  value={age}
-                  onChange={(e) => setAge(e.target.value)}
-                  disabled={isSaving}
-                />
-              </div>
+              <NumberField
+                label="Age"
+                name="age"
+                value={age}
+                onChange={setAge}
+                disabled={isSaving}
+              />
             </div>
 
             <div className={styles.footer}>

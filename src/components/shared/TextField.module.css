@@ -1,0 +1,33 @@
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+  color: #333333;
+  display: flex;
+  margin-bottom: 5px;
+  gap: 4px;
+}
+
+.requiredAsterisk {
+  color: #C94A45;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  padding: 8px var(--spacing-md);
+}
+
+.inputErrorBorder {
+  border-color: var(--color-error-main);
+}
+
+.inputError {
+  font-size: var(--font-size-xs);
+  color: var(--color-error-main);
+}
