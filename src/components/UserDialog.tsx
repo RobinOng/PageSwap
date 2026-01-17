@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { AVATAR_IDS, useImageRepository, useUserRepository } from '../repositories';
 import { TextField } from './shared/TextField';
 import { NumberField } from './shared/NumberField';
+import { PrimaryButton } from './shared/PrimaryButton';
 
 interface UserDialogProps {
   open: boolean;
@@ -180,11 +181,11 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
                 <button className={styles.secondaryButton}>Cancel</button>
               </Dialog.Close>
 
-              <button type="submit" className={styles.primaryButton}>
+              <PrimaryButton type="submit">
                 <i className="fa-solid fa-check"></i>
 
                 Create
-              </button>
+              </PrimaryButton>
             </div>
           </form>
         </Dialog.Content>
