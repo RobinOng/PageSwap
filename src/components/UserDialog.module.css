@@ -55,6 +55,14 @@
     min-height: 0;
 }
 
+.form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
 .avatarContainer {
     border-radius: 10px;
     max-width: 125px;

@@ -102,7 +102,7 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
             </Dialog.Close>
           </div>
 
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} className={styles.form}>
             <div className={styles.body}>
               {error && <p className={styles.errorText}>Error: {error}</p>}
 
