@@ -3,12 +3,14 @@ import { useUserRepository } from '../repositories';
 import type { IUser } from '../types/IUser.ts';
 import { UserTable } from '../components/UserTable';
 import styles from './UsersPage.module.css';
+import { UserDialog } from '../components/UserDialog.tsx';
 
 export function UsersPage() {
   const userRepository = useUserRepository();
   const [users, setUsers] = useState<IUser[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isAddUserModalOpen, setIsAddUserModalOpen] = useState(false);
 
   const loadUsers = useCallback(async () => {
     try {
@@ -30,7 +32,7 @@ export function UsersPage() {
   }, [loadUsers]);
 
   const handleAddUser = useCallback(() => {
-    alert('TODO: Implement add user modal');
+    setIsAddUserModalOpen(true);
   }, []);
 
   if (loading) {
@@ -52,18 +54,28 @@ export function UsersPage() {
   }
 
   return (
-    <div className={styles.page}>
-      <div className={styles.header}>
-        <i className={`fa-solid fa-gear ${styles.userIcon}`}></i>
-        <div className={styles.title}>User Management</div>
-        <div className={styles.addUser}>
-          <button onClick={handleAddUser}>+ Add User</button>
+    <>
+      <div className={styles.page}>
+        <div className={styles.header}>
+          <div className={styles.titleContainer}>
+            <i className={`fa-solid fa-gear ${styles.userIcon}`}></i>
+
+            <div className={styles.title}>User Management</div>
+          </div>
+
+          <div>
+            <button className={styles.addUser} onClick={handleAddUser}>
+              + Add User
+            </button>
+          </div>
+        </div>
+
+        <div className={styles.tableWrapper}>
+          <UserTable users={users} />
         </div>
       </div>
 
-      <div className={styles.tableWrapper}>
-        <UserTable users={users} />
-      </div>
-    </div>
+      <UserDialog open={isAddUserModalOpen} onOpenChange={setIsAddUserModalOpen} />
+    </>
   );
 }
