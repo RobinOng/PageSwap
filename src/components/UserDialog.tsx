@@ -2,19 +2,24 @@ import * as Dialog from '@radix-ui/react-dialog';
 import styles from './UserDialog.module.css';
 import { UserAvatar } from './UserAvatar';
 import { useEffect, useState } from 'react';
-import { AVATAR_IDS, useImageRepository } from '../repositories';
+import { AVATAR_IDS, useImageRepository, useUserRepository } from '../repositories';
 
 interface UserDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onUserCreated(): void;
 }
 
-export function UserDialog({ open, onOpenChange }: UserDialogProps) {
+export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProps) {
   const imageRepository = useImageRepository();
+  const userRepository = useUserRepository();
 
   const [isAvatarOptionsOpen, setIsAvatarOptionsOpen] = useState(false);
   const [avatars, setAvatars] = useState<{ id: string; url: string }[]>([]);
   const [selectedAvatarId, setSelectedAvatarId] = useState<string>('placeholder-dp.png');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [age, setAge] = useState('');
 
   useEffect(() => {
     const getAllImages = async () => {
@@ -31,11 +36,26 @@ export function UserDialog({ open, onOpenChange }: UserDialogProps) {
     getAllImages();
   }, [imageRepository]);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // Handle form submission logic here
+    const trimedFirstName = firstName.trim();
+    const trimedLastName = lastName.trim();
 
+    if (!trimedFirstName || !trimedLastName) {
+      return;
+    }
+
+    const user = {
+      id: crypto.randomUUID(),
+      firstName: trimedFirstName,
+      lastName: trimedLastName,
+      age: age ? parseInt(age, 10) : undefined,
+      profileImageUrl: selectedAvatarId,
+    };
+
+    await userRepository.add(user);
+    onUserCreated();
     onOpenChange(false);
   };
 
@@ -113,6 +133,8 @@ export function UserDialog({ open, onOpenChange }: UserDialogProps) {
                   className={styles.input} 
                   name="firstName" 
                   id="firstName"
+                  value={firstName}
+                  onChange={(e) => setFirstName(e.target.value)}
                 />
               </div>
 
@@ -131,6 +153,8 @@ export function UserDialog({ open, onOpenChange }: UserDialogProps) {
                   className={styles.input} 
                   name="lastName" 
                   id="lastName"
+                  value={lastName}
+                  onChange={(e) => setLastName(e.target.value)}
                 />
               </div>
 
@@ -144,6 +168,8 @@ export function UserDialog({ open, onOpenChange }: UserDialogProps) {
                   name="age" 
                   id="age"
                   type="number"
+                  value={age}
+                  onChange={(e) => setAge(e.target.value)}
                 />
               </div>
             </div>
