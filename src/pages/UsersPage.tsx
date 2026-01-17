@@ -3,7 +3,7 @@ import { useUserRepository } from '../repositories';
 import type { IUser } from '../types/IUser.ts';
 import { UserTable } from '../components/UserTable';
 import styles from './UsersPage.module.css';
-import { UserDialog } from '../components/UserDialog.tsx';
+import { UserDialog } from '../components/UserDialog/UserDialog.tsx';
 import { PrimaryButton } from '../components/shared/PrimaryButton';
 
 export function UsersPage() {

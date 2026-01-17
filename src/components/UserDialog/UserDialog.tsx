@@ -1,11 +1,27 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import styles from './UserDialog.module.css';
-import { UserAvatar } from './UserAvatar';
 import { useEffect, useState } from 'react';
-import { AVATAR_IDS, useImageRepository, useUserRepository } from '../repositories';
-import { TextField } from './shared/TextField';
-import { NumberField } from './shared/NumberField';
-import { PrimaryButton } from './shared/PrimaryButton';
+import { AVATAR_IDS, useImageRepository, useUserRepository } from '../../repositories';
+import { TextField } from '../shared/TextField';
+import { NumberField } from '../shared/NumberField';
+import { PrimaryButton } from '../shared/PrimaryButton';
+import { ErrorText } from './ErrorText';
+import { AvatarSelector } from './AvatarSelector';
+
+const validateUserForm = (
+  firstName: string,
+  lastName: string
+): { firstName?: string; lastName?: string } | null => {
+  const errors: { firstName?: string; lastName?: string } = {};
+  if (!firstName) {
+    errors.firstName = 'Please enter a value';
+  }
+  if (!lastName) {
+    errors.lastName = 'Please enter a value';
+  }
+
+  return Object.keys(errors).length > 0 ? errors : null;
+}
 
 interface UserDialogProps {
   open: boolean;
@@ -17,7 +33,6 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
   const imageRepository = useImageRepository();
   const userRepository = useUserRepository();
 
-  const [isAvatarOptionsOpen, setIsAvatarOptionsOpen] = useState(false);
   const [avatars, setAvatars] = useState<{ id: string; url: string }[]>([]);
   const [selectedAvatarId, setSelectedAvatarId] = useState<string>('placeholder-dp.png');
   const [firstName, setFirstName] = useState('');
@@ -48,23 +63,14 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
     const trimedFirstName = firstName.trim();
     const trimedLastName = lastName.trim();
 
-    const errors: { firstName?: string; lastName?: string } = {};
-    if (!trimedFirstName) {
-      errors.firstName = 'Please enter a value';
-    }
-    if (!trimedLastName) {
-      errors.lastName = 'Please enter a value';
-    }
-
-    if (Object.keys(errors).length > 0) {
+    const errors = validateUserForm(trimedFirstName, trimedLastName);
+    if (errors) {
       setFieldErrors(errors);
       return;
     }
 
     setFieldErrors({});
-
     setError(undefined);
-    setIsAvatarOptionsOpen(false);
     setIsSaving(true);
 
     try {
@@ -104,48 +110,14 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
 
           <form onSubmit={handleSubmit} className={styles.form}>
             <div className={styles.body}>
-              {error && <p className={styles.errorText}>Error: {error}</p>}
+              {error && <ErrorText message={error} />}
 
-              <div>
-                <div>
-                  <div className={styles.avatarContainer}>
-                    <UserAvatar avatarId={selectedAvatarId} size={125} />
-
-                    <button type="button" className={styles.avatarSelectButton} onClick={() => setIsAvatarOptionsOpen(!isAvatarOptionsOpen)} disabled={isSaving}>
-                      Select
-
-                      <i className={`fa-solid ${isAvatarOptionsOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`}></i>
-                    </button>
-                  </div>
-                </div>
-
-                {isAvatarOptionsOpen && (
-                  <div>
-                    <hr />
-
-                    <div>
-                      <div className={styles.label}>
-                        Available avatars
-                      </div>
-
-                      <div className={styles.avatarOptionContainer}>
-                        {avatars.map((avatar) => (
-                          <img 
-                            key={avatar.id} 
-                            src={avatar.url} 
-                            alt={`Avatar ${avatar.id}`}
-                            className={styles.avatarOption}
-                            onClick={() => {
-                              setSelectedAvatarId(`${avatar.id}.jpg`);
-                              setIsAvatarOptionsOpen(false);
-                            }}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
+              <AvatarSelector
+                selectedAvatarId={selectedAvatarId}
+                onSelect={setSelectedAvatarId}
+                avatars={avatars}
+                disabled={isSaving}
+              />
 
               <TextField
                 label="First name"
