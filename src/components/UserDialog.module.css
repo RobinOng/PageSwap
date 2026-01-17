@@ -105,6 +105,10 @@
     padding: 8px var(--spacing-md);
 }
 
+.inputErrorBorder {
+    border-color: var(--color-error-main);
+}
+
 .footer {
     border-top: 1px solid var(--color-border-dark);
     display: flex;
@@ -147,4 +151,9 @@
   background: var(--color-error-light);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-error-main);
+}
+
+.inputError {
+  font-size: var(--font-size-xs);
+  color: var(--color-error-main);
 }

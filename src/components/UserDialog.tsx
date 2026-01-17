@@ -22,6 +22,7 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
   const [age, setAge] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string>();
+  const [fieldErrors, setFieldErrors] = useState<{ firstName?: string; lastName?: string }>({});
 
   useEffect(() => {
     const getAllImages = async () => {
@@ -44,9 +45,20 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
     const trimedFirstName = firstName.trim();
     const trimedLastName = lastName.trim();
 
-    if (!trimedFirstName || !trimedLastName) {
+    const errors: { firstName?: string; lastName?: string } = {};
+    if (!trimedFirstName) {
+      errors.firstName = 'Please enter a value';
+    }
+    if (!trimedLastName) {
+      errors.lastName = 'Please enter a value';
+    }
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
       return;
     }
+
+    setFieldErrors({});
 
     setError(undefined);
     setIsAvatarOptionsOpen(false);
@@ -144,13 +156,19 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
                 </label>
 
                 <input 
-                  className={styles.input} 
+                  className={`${styles.input} ${fieldErrors.firstName ? styles.inputErrorBorder : ''}`} 
                   name="firstName" 
                   id="firstName"
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   disabled={isSaving}
                 />
+
+                {fieldErrors.firstName && (
+                  <p className={styles.inputError}>
+                    {fieldErrors.firstName}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -165,13 +183,19 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
                 </label>
 
                 <input 
-                  className={styles.input} 
+                  className={`${styles.input} ${fieldErrors.lastName ? styles.inputErrorBorder : ''}`} 
                   name="lastName" 
                   id="lastName"
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   disabled={isSaving}
                 />
+
+                {fieldErrors.lastName && (
+                  <p className={styles.inputError}>
+                    {fieldErrors.lastName}
+                  </p>
+                )}
               </div>
 
               <div>
