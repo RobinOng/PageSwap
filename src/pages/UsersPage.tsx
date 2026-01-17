@@ -78,7 +78,9 @@ export function UsersPage() {
         </div>
       </div>
 
-      <UserDialog open={isAddUserModalOpen} onOpenChange={setIsAddUserModalOpen} onUserCreated={loadUsers} />
+      {isAddUserModalOpen && (
+        <UserDialog onOpenChange={setIsAddUserModalOpen} onUserCreated={loadUsers} />
+      )}
     </>
   );
 }

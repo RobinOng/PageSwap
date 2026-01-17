@@ -24,12 +24,11 @@ const validateUserForm = (
 }
 
 interface UserDialogProps {
-  open: boolean;
   onOpenChange: (open: boolean) => void;
   onUserCreated(): void;
 }
 
-export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProps) {
+export function UserDialog({ onOpenChange, onUserCreated }: UserDialogProps) {
   const imageRepository = useImageRepository();
   const userRepository = useUserRepository();
 
@@ -93,7 +92,7 @@ export function UserDialog({ open, onOpenChange, onUserCreated }: UserDialogProp
   };
 
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+    <Dialog.Root open={true} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className={styles.overlay} />
 
